@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味星座小测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            max-width: 550px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #4a6cf7;
+            margin-bottom: 30px;
+        }
+        .q-item {
+            margin-bottom: 22px;
+        }
+        .q-title {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .opt {
+            display: block;
+            padding: 10px;
+            margin: 6px 0;
+            background: #f0f4ff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .opt:hover {
+            background: #dce6ff;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #4a6cf7;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #3958dd;
+        }
+        #res {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #eef2ff;
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>趣味星座小测试</h1>
+
+        <div class="q-item">
+            <div class="q-title">1. 你更喜欢什么时间段？</div>
+            <label class="opt"><input type="radio" name="a1" value="A"> 清晨朝阳</label>
+            <label class="opt"><input type="radio" name="a1" value="B"> 午后暖阳</label>
+            <label class="opt"><input type="radio" name="a1" value="C"> 深夜星光</label>
+        </div>
+
+        <div class="q-item">
+            <div class="q-title">2. 朋友约你出去玩，你会？</div>
+            <label class="opt"><input type="radio" name="a2" value="A"> 立刻答应</label>
+            <label class="opt"><input type="radio" name="a2" value="B"> 犹豫一下再决定</label>
+            <label class="opt"><input type="radio" name="a2" value="C"> 找理由拒绝</label>
+        </div>
+
+        <div class="q-item">
+            <div class="q-title">3. 面对新环境你的状态是？</div>
+            <label class="opt"><input type="radio" name="a3" value="A"> 快速适应</label>
+            <label class="opt"><input type="radio" name="a3" value="B"> 慢慢熟悉</label>
+            <label class="opt"><input type="radio" name="a3" value="C"> 感到紧张不安</label>
+        </div>
+
+        <button onclick="getResult()">查看专属星座性格</button>
+
+        <div id="res">
+            <h3>你的专属结果</h3>
+            <p id="resText"></p >
+        </div>
+    </div>
+
+    <script>
+        function getResult(){
+            let a1 = document.querySelector('input[name="a1"]:checked');
+            let a2 = document.querySelector('input[name="a2"]:checked');
+            let a3 = document.querySelector('input[name="a3"]:checked');
+
+            if(!a1 || !a2 || !a3){
+                alert("请完成所有题目再提交！");
+                return;
+            }
+
+            let val = a1.value + a2.value + a3.value;
+            let text = "";
+
+            if(val.includes("A")){
+                text = "你热情开朗，像白羊座一样活力满满，待人真诚，永远对生活充满热爱！";
+            }else if(val.includes("B")){
+                text = "你温柔稳重，如同金牛座，做事踏实细心，是身边人可靠的依靠。";
+            }else{
+                text = "你浪漫细腻，像双鱼座一样心思柔软，拥有丰富又独特的内心世界。";
+            }
+
+            document.getElementById("res").style.display = "block";
+            document.getElementById("resText").innerText = text;
+        }
+    </script>
+</body>
+</html>
